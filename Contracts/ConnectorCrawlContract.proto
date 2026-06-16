@@ -346,7 +346,30 @@ message GenericType {
 
 		// DateTime collection value
 		TimestampCollectionType dateTimeCollectionValue = 9;
+
+		// Principal
+		ScdPrincipal principalValue = 10;
+
+		// Principal Collection
+		ScdPrincipalCollectionType principalCollectionValue = 11;
 	}
+}
+
+message ScdPrincipal {
+
+	string externalName = 1;
+
+	string externalId = 2;
+
+	string entraDisplayName = 3;
+
+	string entraId = 4;
+
+	string email = 5;
+
+	string upn = 6;
+
+	string tenantId = 7;
 }
 
 // Collection of string
@@ -371,4 +394,10 @@ message DoubleCollectionType {
 message TimestampCollectionType {
 	// Value of DateTime collection
 	repeated google.protobuf.Timestamp values = 1;
+}
+
+// collection of Principal 
+message ScdPrincipalCollectionType {
+
+	repeated ScdPrincipal values = 1;
 }

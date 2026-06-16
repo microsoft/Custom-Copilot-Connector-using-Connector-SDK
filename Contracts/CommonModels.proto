@@ -210,6 +210,10 @@ message SourcePropertyDefinition {
 
 		/// Collection of DateTime type
 		DateTimeCollection = 8;
+
+		Principal = 14;
+
+		PrincipalCollection = 15;
 	}
 
 	enum SearchAnnotations {
@@ -282,6 +286,57 @@ message SourcePropertyDefinition {
 
 		// Icon Url
 		IconUrl = 15;
+
+		// tags
+		Tags = 19;
+
+		// itemType
+		ItemType = 39;
+
+		// assignedToPeople
+		AssignedToPeople = 40;
+
+		// dueDate
+		DueDate = 41;
+
+		// closedDate
+		ClosedDate = 42;
+
+		// closedBy
+		ClosedBy = 43;
+
+		// reportedBy
+		ReportedBy = 44;
+
+		// sprintName
+		SprintName = 45;
+
+		// severity
+		Severity = 46;
+
+		// state
+		State = 47;
+
+		// priority
+		Priority = 49;
+
+		// priorityNormalized
+		PriorityNormalized = 50;
+
+		// secondaryId
+		SecondaryId = 51;
+
+		// parentUrl
+		ParentUrl = 53;
+
+		// itemPath
+		ItemPath = 54;
+
+		// numReactions
+		NumReactions = 55;
+
+		// itemParentId
+		ItemParentId = 76;
 	}
 
 	// Property name
