@@ -1,10 +1,4 @@
-﻿// ---------------------------------------------------------------------------
-// <copyright file="Readme.md" company="Microsoft">
-//     Copyright (c) Microsoft Corporation.  All rights reserved.
-// </copyright>
-// ---------------------------------------------------------------------------
-
-This is a sample project that provides an example for creating a custom connector that can run on Microsoft Graph Connector Agent (GCA). The project builds on the contracts provided by Microsoft to interact with GCA.
+﻿This is a sample project that provides an example for creating a custom connector that can run on Microsoft Graph Connector Agent (GCA). The project builds on the contracts provided by Microsoft to interact with GCA.
 
 The project includes
     1. A Connector server that listens to queries from GCA
