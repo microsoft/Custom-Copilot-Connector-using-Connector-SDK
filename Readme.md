@@ -47,7 +47,7 @@ schema.PropertyList.Add(
         Type = SourcePropertyType.Principal,
         DefaultSearchAnnotations = (uint)(SearchAnnotations.IsQueryable | SearchAnnotations.IsRetrievable),
         RequiredSearchAnnotations = (uint)(SearchAnnotations.IsQueryable | SearchAnnotations.IsRetrievable),
-        Label = "CreatedBy",                  // maps to the well-known CreatedBy semantic label
+        DefaultSemanticLabels = { SearchPropertyLabel.CreatedBy },                  // maps to the well-known CreatedBy semantic label
         Description = "The user who owns this item",
     });
 
@@ -59,12 +59,10 @@ schema.PropertyList.Add(
         Type = SourcePropertyType.PrincipalCollection,
         DefaultSearchAnnotations = (uint)(SearchAnnotations.IsQueryable | SearchAnnotations.IsRetrievable),
         RequiredSearchAnnotations = (uint)(SearchAnnotations.IsQueryable | SearchAnnotations.IsRetrievable),
-        Label = "ReportedBy",                 // maps to the well-known ReportedBy semantic label
+        DefaultSemanticLabels = { SearchPropertyLabel.ReportedBy },                 // maps to the well-known ReportedBy semantic label
         Description = "Users who approved this item",
     });
 ```
-
-**Available semantic labels for principal properties:** `CreatedBy`, `ReportedBy`, `LastModifiedBy`, `AssignedTo`.
 
 ---
 
@@ -118,4 +116,5 @@ if (item.Approvers != null && item.Approvers.Count > 0)
 - `ScdPrincipal` identifies a user by `Email`. Ensure the email corresponds to a valid user in your Azure Active Directory tenant so Microsoft Search can resolve the identity.
 - Principal properties support `IsQueryable` and `IsRetrievable` annotations. They do **not** support `IsSearchable` (full-text search is not applicable to identity values).
 - If a principal value is null or empty, omit it from the `SourcePropertyValueMap` rather than adding an empty entry.
-- The `Label` field is optional but strongly recommended for principal properties — it enables Microsoft Search to surface the property correctly in the search results UX (e.g. people filters, "Created by" refiners).
+- The `DefaultSemanticLabels` field is optional but strongly recommended for principal properties — it enables Microsoft Search to surface the property correctly in the search results UX (e.g. people filters, "Created by" refiners).
+- Max length supported for description property is 200 characters
