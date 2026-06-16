@@ -1,0 +1,27 @@
+## .NET / C# gitignore
+
+# Build results
+bin/
+obj/
+
+# Visual Studio
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+
+# NuGet
+*.nupkg
+*.snupkg
+**/packages/
+!**/packages/build/
+*.nuget.props
+*.nuget.targets
+
+# Rider
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
