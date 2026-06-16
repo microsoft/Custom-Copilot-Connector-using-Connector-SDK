@@ -363,4 +363,7 @@ message SourcePropertyDefinition {
 
 	// [Optional]Alias of this source property.
 	repeated string aliases = 8;
+
+	// [Optional]property description
+	string description = 9;
 }
