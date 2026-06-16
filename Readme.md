@@ -17,4 +17,105 @@ Execution flow:
 
     Tutorial: https://learn.microsoft.com/en-us/graph/custom-connector-sdk-sample-create
     How to test code: https://learn.microsoft.com/en-us/graph/custom-connector-sdk-sample-test
- 
+
+---
+
+## Newly Introduced Property Types: Principal and PrincipalCollection
+
+This template now supports two new property types for representing users/identities in your datasource schema:
+
+| Type | SourcePropertyType | Use when |
+|---|---|---|
+| `Principal` | `SourcePropertyType.Principal` | A single user/identity (e.g. item owner, author) |
+| `PrincipalCollection` | `SourcePropertyType.PrincipalCollection` | A list of users/identities (e.g. approvers, reviewers) |
+
+These types enable Microsoft Search to understand people-related properties and surface them correctly (e.g. filtering by author, showing approvers).
+
+---
+
+### Step 1 – Declare properties in the schema (GetDataSourceSchema)
+
+In your `ConnectionManagementServiceImpl.GetDataSourceSchema`, add properties with the new types.
+Use the `Label` field to map to a well-known Microsoft Search semantic label (e.g. `"CreatedBy"`, `"ReportedBy"`).
+
+```csharp
+// Single principal — e.g. the item owner
+schema.PropertyList.Add(
+    new SourcePropertyDefinition
+    {
+        Name = "Owner",
+        Type = SourcePropertyType.Principal,
+        DefaultSearchAnnotations = (uint)(SearchAnnotations.IsQueryable | SearchAnnotations.IsRetrievable),
+        RequiredSearchAnnotations = (uint)(SearchAnnotations.IsQueryable | SearchAnnotations.IsRetrievable),
+        Label = "CreatedBy",                  // maps to the well-known CreatedBy semantic label
+        Description = "The user who owns this item",
+    });
+
+// Collection of principals — e.g. approvers
+schema.PropertyList.Add(
+    new SourcePropertyDefinition
+    {
+        Name = "Approvers",
+        Type = SourcePropertyType.PrincipalCollection,
+        DefaultSearchAnnotations = (uint)(SearchAnnotations.IsQueryable | SearchAnnotations.IsRetrievable),
+        RequiredSearchAnnotations = (uint)(SearchAnnotations.IsQueryable | SearchAnnotations.IsRetrievable),
+        Label = "ReportedBy",                 // maps to the well-known ReportedBy semantic label
+        Description = "Users who approved this item",
+    });
+```
+
+**Available semantic labels for principal properties:** `CreatedBy`, `ReportedBy`, `LastModifiedBy`, `AssignedTo`.
+
+---
+
+### Step 2 – Ingest principal values during crawl (GetCrawlStream)
+
+When building the `SourcePropertyValueMap` for each crawl item, populate principal properties using `ScdPrincipal` (single) or `ScdPrincipalCollectionType` (collection). Identify the user by email address.
+
+```csharp
+// Single principal value
+if (!string.IsNullOrEmpty(item.Owner))
+{
+    sourcePropertyValueMap.Values.Add(
+        "Owner",
+        new GenericType
+        {
+            PrincipalValue = new ScdPrincipal
+            {
+                Email = item.Owner,   // e.g. "alice@contoso.com"
+            }
+        });
+}
+
+// Collection of principal values
+if (item.Approvers != null && item.Approvers.Count > 0)
+{
+    var approversCollection = new ScdPrincipalCollectionType();
+    foreach (var approver in item.Approvers)
+    {
+        if (!string.IsNullOrEmpty(approver))
+        {
+            approversCollection.Values.Add(new ScdPrincipal
+            {
+                Email = approver,     // e.g. "bob@contoso.com"
+            });
+        }
+    }
+
+    sourcePropertyValueMap.Values.Add(
+        "Approvers",
+        new GenericType
+        {
+            PrincipalCollectionValue = approversCollection,
+        });
+}
+```
+
+---
+
+### Notes
+
+- `ScdPrincipal` identifies a user by `Email`. Ensure the email corresponds to a valid user in your Azure Active Directory tenant so Microsoft Search can resolve the identity.
+- Principal properties support `IsQueryable` and `IsRetrievable` annotations. They do **not** support `IsSearchable` (full-text search is not applicable to identity values).
+- If a principal value is null or empty, omit it from the `SourcePropertyValueMap` rather than adding an empty entry.
+- The `Label` field is optional but strongly recommended for principal properties — it enables Microsoft Search to surface the property correctly in the search results UX (e.g. people filters, "Created by" refiners).
