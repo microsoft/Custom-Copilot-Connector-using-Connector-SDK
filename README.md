@@ -2,6 +2,10 @@
 
 This project is a preview template for building a custom connector that runs with Microsoft Graph Connector Agent (GCA).
 
+## Prerequisites
+
+This template requires the latest version of the Microsoft Graph Connectors SDK. See the [custom connector SDK overview](https://learn.microsoft.com/en-us/graph/custom-connector-sdk-overview) for how to get it.
+
 ## Preview Changes In This Version
 
 This preview introduces support for two people/identity property types:
@@ -42,7 +46,7 @@ Use this template to adopt the new changes with minimal disruption:
 
 Start from this template and customize in this order:
 
-1. Open `GraphConnectorsTemplateRelParity.sln` in Visual Studio.
+1. Open `GraphConnectorSdkSample.sln` in Visual Studio.
 2. Follow these custom connector tutorials to implement your connector as required:
     - Create connector tutorial: https://learn.microsoft.com/en-us/graph/custom-connector-sdk-sample-create
     - Test connector tutorial: https://learn.microsoft.com/en-us/graph/custom-connector-sdk-sample-test
@@ -125,3 +129,23 @@ if (item.Approvers != null && item.Approvers.Count > 0)
 3. Skip null or empty principal values instead of adding empty entries.
 4. Use semantic labels for better Search UX behavior.
 5. Max supported length for description property is 200 characters.
+
+## Third-Party Dependencies
+
+This template uses the following third-party packages (see [`NOTICE`](NOTICE) for full attributions and license texts):
+
+- [Google.Protobuf](https://github.com/protocolbuffers/protobuf) (BSD-3-Clause)
+- [Grpc.Core](https://github.com/grpc/grpc) and Grpc.Tools (Apache-2.0)
+- [Serilog](https://github.com/serilog/serilog) with Serilog.Sinks.Console and Serilog.Sinks.File (Apache-2.0)
+
+## Contributing
+
+This project welcomes contributions and suggestions. See [`CONTRIBUTING.md`](CONTRIBUTING.md) for details on the Contributor License Agreement (CLA).
+
+## License
+
+Copyright (c) Microsoft Corporation. Licensed under the [MIT License](LICENSE.txt).
+
+## Trademarks
+
+This project may contain trademarks or logos for projects, products, or services. Authorized use of Microsoft trademarks or logos is subject to and must follow [Microsoft's Trademark & Brand Guidelines](https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks/usage/general). Use of Microsoft trademarks or logos in modified versions of this project must not cause confusion or imply Microsoft sponsorship. Any use of third-party trademarks or logos are subject to those third-party's policies.
