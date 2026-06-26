@@ -1,6 +1,14 @@
-﻿# Graph Connectors Template (Preview)
+﻿# Custom Copilot Connector Template (SDK-based · Preview)
 
-This project is a preview template for building a custom connector that runs with Microsoft Graph Connector Agent (GCA).
+A ready-to-use template for building **custom Microsoft 365 Copilot connectors** on the [Graph Connectors SDK](https://learn.microsoft.com/en-us/graph/custom-connector-sdk-overview). Clone it to get a working gRPC connector you fill in for your own data source — schema definition, crawl/ingestion, and enrichment already wired up following current best practices. It runs with the Microsoft Graph Connector Agent (GCA).
+
+It also shows how to adopt the **June 2026 preview** schema enhancements that improve response quality in Copilot Search and Chat:
+
+- **Property descriptions** — describe each schema property so Copilot better understands its meaning and grounds answers more accurately.
+- **Expanded semantic labels** — richer schema annotation so Copilot infers intent and relationships, improving ranking and answer quality.
+- **`Principal` / `PrincipalCollection` people types** — model people fields (Owner, AssignedTo, Author, CreatedBy) so Copilot understands identity and improves attribution in responses.
+
+> **Note:** These are preview capabilities (June 2026) and may change before general availability.
 
 ## Prerequisites
 
